@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#2f7d25">
-    <meta name="description" content="Apex-Launcher - Minecraft launcher">
+    <meta name="description" content="Cipher Launcher - Eaglercraft client launcher">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <link rel="manifest" href="./manifest.webmanifest">
-    <title>Apex-Launcher</title>
+    <title>Cipher Launcher</title>
     <link rel="icon" type="image/png" sizes="192x192" href="./icon/icon-192.png">
     <link rel="icon" type="image/png" sizes="512x512" href="./icon/icon-512.png">
     <link rel="apple-touch-icon" sizes="192x192" href="./icon/icon-192.png">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; user-select: none; }
-        body { background-color: #1a1a1a; color: #f5f5f5; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
-        .launcher-container { width: 1000px; max-width: 100vw; height: 620px; max-height: 100vh; overflow: hidden; background-color: #2c2c2c; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.7); display: flex; flex-direction: column; border: 1px solid #3c3c3c; }
+        body { background-color: #1a1a1a; color: #f5f5f5; display: flex; justify-content: stretch; align-items: stretch; height: 100vh; overflow: hidden; margin: 0; }
+        .launcher-container { width: 100vw; max-width: 100vw; height: 100vh; max-height: 100vh; overflow: hidden; background-color: #2c2c2c; border-radius: 0; box-shadow: none; display: flex; flex-direction: column; border: none; }
         .main-content { display: flex; flex: 1; height: calc(100% - 80px); }
         .sidebar { width: 220px; background-color: #141414; padding: 20px 10px; display: flex; flex-direction: column; gap: 8px; border-top-left-radius: 8px; }
         .sidebar-scroll-btn { display: none; }
@@ -248,71 +248,72 @@
             <!-- 左側ナビゲーション -->
             <div class="sidebar-wrap">
               <div class="sidebar">
-                <div class="nav-item active" id="tab-home"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg><span>Apex-Launcher</span></div>
-                <div class="nav-item" id="tab-client"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20.5 7.5v9L12 21l-8.5-4.5v-9z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span data-i18n="nav_client">クライアント</span></div>
-                <div class="nav-item" id="tab-skin"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c0-4.1 3.4-7 7.5-7s7.5 2.9 7.5 7"/></svg><span data-i18n="nav_skin">スキン管理</span></div>
-                <div class="nav-item" id="tab-server"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="6.5" rx="1.5"/><rect x="3.5" y="13.5" width="17" height="6.5" rx="1.5"/><path d="M7 7.25h.01M7 16.75h.01" stroke-width="2.6"/></svg><span data-i18n="nav_server">サーバーリスト</span></div>
-                <div class="nav-item" id="tab-download"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 20h15"/></svg><span data-i18n="nav_download">ダウンロード</span></div>
-                <div style="margin-top: auto;" class="nav-item" id="tab-settings"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.23 4.92 L10.50 2.52 L13.50 2.52 L13.77 4.92 L15.76 5.74 L17.64 4.23 L19.77 6.36 L18.26 8.24 L19.08 10.23 L21.48 10.50 L21.48 13.50 L19.08 13.77 L18.26 15.76 L19.77 17.64 L17.64 19.77 L15.76 18.26 L13.77 19.08 L13.50 21.48 L10.50 21.48 L10.23 19.08 L8.24 18.26 L6.36 19.77 L4.23 17.64 L5.74 15.76 L4.92 13.77 L2.52 13.50 L2.52 10.50 L4.92 10.23 L5.74 8.24 L4.23 6.36 L6.36 4.23 L8.24 5.74 Z"/><circle cx="12" cy="12" r="3"/></svg><span data-i18n="nav_settings">設定</span></div>
+                <div class="nav-item active" id="tab-home"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg><span>Cipher Launcher</span></div>
+                <div class="nav-item" id="tab-client"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20.5 7.5v9L12 21l-8.5-4.5v-9z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span data-i18n="nav_client">Clients</span></div>
+                <div class="nav-item" id="tab-skin"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c0-4.1 3.4-7 7.5-7s7.5 2.9 7.5 7"/></svg><span data-i18n="nav_skin">Skins</span></div>
+                <div class="nav-item" id="tab-server"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="6.5" rx="1.5"/><rect x="3.5" y="13.5" width="17" height="6.5" rx="1.5"/><path d="M7 7.25h.01M7 16.75h.01" stroke-width="2.6"/></svg><span data-i18n="nav_server">Servers</span></div>
+                <div class="nav-item" id="tab-download"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 20h15"/></svg><span data-i18n="nav_download">Downloads</span></div>
+                <div style="margin-top: auto;" class="nav-item" id="tab-settings"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.23 4.92 L10.50 2.52 L13.50 2.52 L13.77 4.92 L15.76 5.74 L17.64 4.23 L19.77 6.36 L18.26 8.24 L19.08 10.23 L21.48 10.50 L21.48 13.50 L19.08 13.77 L18.26 15.76 L19.77 17.64 L17.64 19.77 L15.76 18.26 L13.77 19.08 L13.50 21.48 L10.50 21.48 L10.23 19.08 L8.24 18.26 L6.36 19.77 L4.23 17.64 L5.74 15.76 L4.92 13.77 L2.52 13.50 L2.52 10.50 L4.92 10.23 L5.74 8.24 L4.23 6.36 L6.36 4.23 L8.24 5.74 Z"/><circle cx="12" cy="12" r="3"/></svg><span data-i18n="nav_settings">Settings</span></div>
               </div>
               <button class="sidebar-scroll-btn sidebar-scroll-left" type="button" aria-label="左にスクロール" title="左にスクロール">‹</button>
               <button class="sidebar-scroll-btn sidebar-scroll-right" type="button" aria-label="右にスクロール" title="右にスクロール">›</button>
             </div>
 
-            <!-- 中央画面：ホーム（BATTA-Launcher） -->
+            <!-- Home -->
             <div class="content-body" id="page-home">
                 <div class="logo-area">
                     <h1 class="logo-text">
                         <img class="logo-ico" src="./icon/icon-192.png" alt="">
-                        <span>Apex-Launcher</span>
+                        <span>Cipher Launcher</span>
                     </h1>
-                    <div class="launcher-sub-title">Apex-Launcher Edition</div>
+                    <div class="launcher-sub-title">Eaglercraft Client Launcher</div>
                 </div>
                 <div class="news-card">
-                    <h2 data-i18n="home_h">Apex-Launcher へようこそ</h2>
-                    <p data-i18n="home_p">プレイヤー名を入力し、リストからファイルを選択したら「プレイ」を押してください！</p>
+                    <h2 data-i18n="home_h">Welcome to Cipher Launcher</h2>
+                    <p data-i18n="home_p">Enter a username, pick a client version, and press Play.</p>
+                    <p style="margin-top:10px; color:#b9d7c7;"><strong>Default server:</strong> <code style="user-select:text; background:#111; padding:2px 6px; border-radius:4px;">ws://localhost:2763</code></p>
                 </div>
             </div>
 
             <!-- 中央画面：クライアント -->
             <div class="content-body" id="page-client" style="display: none; overflow-y: auto; max-height: 100%;">
                 <div class="logo-area">
-                    <h1 style="font-size: 24px; text-shadow: 2px 2px 4px rgba(0,0,0,0.8);" data-i18n="cl_h2">クライアント</h1>
-                    <div class="launcher-sub-title" style="color: #ffffff;" data-i18n="cl_s2">下の選択欄から、クライアントを選んでプレイできます</div>
+                    <h1 style="font-size: 24px; text-shadow: 2px 2px 4px rgba(0,0,0,0.8);" data-i18n="cl_h2">Clients</h1>
+                    <div class="launcher-sub-title" style="color: #ffffff;" data-i18n="cl_s2">Pick a client version below and press Play</div>
                 </div>
-                <div class="news-card"><h2 data-i18n="cl_h2">クライアント</h2><p data-i18n="cl_p">下の選択欄には、クライアントだけが並びます。選んで「プレイ」を押してください。</p></div>
+                <div class="news-card"><h2 data-i18n="cl_h2">Clients</h2><p data-i18n="cl_p">No clients are bundled yet. Add your Eaglercraft client build files (1.8.8, 1.12.2, 1.5.2, etc.) to this folder and register them in the <code>versionSelect</code> list in <code>index.html</code>.</p><p style="margin-top:10px;color:#b9d7c7;"><strong>Default server port:</strong> <code style="user-select:text;background:#111;padding:2px 6px;border-radius:4px;">2763</code> (<code style="user-select:text;background:#111;padding:2px 6px;border-radius:4px;">ws://localhost:2763</code>)</p></div>
             </div>
 
             <!-- 中央画面：スキン管理 -->
             <div class="content-body" id="page-skin" style="display: none; overflow-y: auto; max-height: 100%;">
                 <div class="logo-area">
-                    <h1 style="font-size: 24px; text-shadow: 2px 2px 4px rgba(0,0,0,0.8);" data-i18n="sk_h">スキン管理（50種）</h1>
-                    <div class="launcher-sub-title" style="color: #ffffff;" data-i18n="sk_s">画像をクリックで3D表示。PNGを保存して、ゲーム内のスキン設定からアップロードしてください</div>
+                    <h1 style="font-size: 24px; text-shadow: 2px 2px 4px rgba(0,0,0,0.8);" data-i18n="sk_h">Skins</h1>
+                    <div class="launcher-sub-title" style="color: #ffffff;" data-i18n="sk_s">Click a skin to preview it. Download PNGs and upload them in-game.</div>
                 </div>
                 <div class="setting-card" style="margin-bottom: 0;">
-                    <h2 data-i18n="sk_look_h">ユーザー名でスキンを取得</h2>
+                    <h2 data-i18n="sk_look_h">Look up a skin by username</h2>
                     <div class="bg-row">
-                        <input type="text" id="skLookName" class="dl-search" style="margin-top: 0; width: 200px;" maxlength="16" data-i18n-ph="sk_look_ph" placeholder="Minecraftのユーザー名">
-                        <button class="copy-btn" id="skLookBtn" data-i18n="sk_look_btn">取得</button>
+                        <input type="text" id="skLookName" class="dl-search" style="margin-top: 0; width: 200px;" maxlength="16" data-i18n-ph="sk_look_ph" placeholder="Minecraft username">
+                        <button class="copy-btn" id="skLookBtn" data-i18n="sk_look_btn">Lookup</button>
                     </div>
                     <div id="skLookResult" style="display: none; align-items: center; gap: 16px;">
                         <canvas id="skLookCv" width="64" height="128" style="image-rendering: pixelated; cursor: pointer;"></canvas>
                         <div style="display: flex; flex-direction: column; gap: 8px;">
                             <div class="skin-name" id="skLookNm"></div>
-                            <button class="copy-btn" id="skLookDl" data-i18n="btn_download">ダウンロード</button>
+                            <button class="copy-btn" id="skLookDl" data-i18n="btn_download">Download</button>
                         </div>
                     </div>
                     <p class="hint" id="skLookMsg"></p>
-                    <p class="hint" data-i18n="sk_look_note">実在するプレイヤーのスキンを取得します。</p>
+                    <p class="hint" data-i18n="sk_look_note">Fetches a public Minecraft skin by username.</p>
                 </div>
                 <div class="setting-card" style="max-width: none; margin-bottom: 0;">
-                    <h2 data-i18n="my_h">マイスキン（自分で追加）</h2>
+                    <h2 data-i18n="my_h">My Skins (local)</h2>
                     <div class="bg-row">
-                        <label class="copy-btn" for="mySkinFile" data-i18n="my_add">PNGを追加</label>
+                        <label class="copy-btn" for="mySkinFile" data-i18n="my_add">Add PNG</label>
                         <input type="file" id="mySkinFile" accept="image/png" multiple hidden>
                     </div>
                     <p class="hint" id="mySkinMsg"></p>
-                    <p class="hint" data-i18n="my_note">自分でダウンロードしたPNGを追加できます。</p>
+                    <p class="hint" data-i18n="my_note">Add your own 64x64 or 64x32 PNG skins. Stored only in this browser.</p>
                     <div class="skin-grid" id="mySkinGrid" style="margin-top: 6px; padding-bottom: 0;"></div>
                 </div>
                 <div class="skin-grid" id="skinGrid"></div>
@@ -320,81 +321,66 @@
             <!-- 中央画面：サーバーリスト（30大サーバーの正しいアドレスを格納） -->
             <div class="content-body" id="page-server" style="display: none; overflow-y: auto; max-height: 100%;">
                 <div class="logo-area">
-                    <h1 style="font-size: 24px; text-shadow: 2px 2px 4px rgba(0,0,0,0.8);" data-i18n="sv_h">マルチサーバーリスト (17選)</h1>
-                    <div class="launcher-sub-title" style="color: #4caf50;" data-i18n="sv_s">アドレスをコピーしてゲーム内のMultiplayer設定で追加してください</div>
+                    <h1 style="font-size: 24px; text-shadow: 2px 2px 4px rgba(0,0,0,0.8);" data-i18n="sv_h">Server List</h1>
+                    <div class="launcher-sub-title" style="color: #4caf50;" data-i18n="sv_s">Copy an address and add it in Multiplayer. Default local server: ws://localhost:2763</div>
                 </div>
-                <div class="bg-row" style="margin-top: 14px;"><button class="copy-btn" id="svRefresh" data-i18n="sv_refresh">更新</button></div>
+                <div class="bg-row" style="margin-top: 14px;"><button class="copy-btn" id="svRefresh" data-i18n="sv_refresh">Refresh</button></div>
                 <p class="hint" id="svSummary"></p>
-                <p class="hint" data-i18n="sv_note">ブラウザ版（Eaglercraft）で入るときの目安：EaglercraftX 1.8 が、多くのサーバーで使えます。</p>
+                <p class="hint" data-i18n="sv_note">Default local server for testing: <code>ws://localhost:2763</code>. Most Eaglercraft servers work best with 1.8.8 clients.</p>
                 <div class="grid-container">
-                    <div class="list-card"><div style="flex:1;"><h2>ArchMC</h2><div class="tags"></div></div><button class="copy-btn" onclick="copyAddr('wss://mc.arch.lol')" data-i18n="btn_copy">アドレスコピー</button></div>
-                    <div class="list-card"><div style="flex:1;"><h2>Zentic</h2><div class="tags"></div></div><button class="copy-btn" onclick="copyAddr('wss://zentic.cc')" data-i18n="btn_copy">アドレスコピー</button></div>
-                    <div class="list-card"><div style="flex:1;"><h2>Jonarchy</h2><div class="tags"></div></div><button class="copy-btn" onclick="copyAddr('wss://8b4t.org')" data-i18n="btn_copy">アドレスコピー</button></div>
-                    <div class="list-card"><div style="flex:1;"><h2>Beaglecraft</h2><div class="tags"></div></div><button class="copy-btn" onclick="copyAddr('wss://eaglercraft.beaglecraft.online')" data-i18n="btn_copy">アドレスコピー</button></div>
-                    <div class="list-card"><div style="flex:1;"><h2>Clever Teaching</h2><div class="tags"></div></div><button class="copy-btn" onclick="copyAddr('wss://clever-teaching.com')" data-i18n="btn_copy">アドレスコピー</button></div>
-                    <div class="list-card"><div style="flex:1;"><h2>mc.zyth.me</h2><div class="tags"></div></div><button class="copy-btn" onclick="copyAddr('wss://mc.zyth.me')" data-i18n="btn_copy">アドレスコピー</button></div>
-                    <div class="list-card"><div style="flex:1;"><h2>play.webmc.fun</h2><div class="tags"></div></div><button class="copy-btn" onclick="copyAddr('wss://play.webmc.fun')" data-i18n="btn_copy">アドレスコピー</button></div>
-                    <div class="list-card"><div style="flex:1;"><h2>asianf4rmer</h2><div class="tags"></div></div><button class="copy-btn" onclick="copyAddr('wss://asianf4rmer.minecraft.pe')" data-i18n="btn_copy">アドレスコピー</button></div>
-                    <div class="list-card"><div style="flex:1;"><h2>shhnowisnottheti</h2><div class="tags"></div></div><button class="copy-btn" onclick="copyAddr('wss://sus.shhnowisnottheti.me')" data-i18n="btn_copy">アドレスコピー</button></div>
-                    <div class="list-card"><div style="flex:1;"><h2>Aeon Network</h2><div class="tags"></div></div><button class="copy-btn" onclick="copyAddr('wss://aeon-network.net')" data-i18n="btn_copy">アドレスコピー</button></div>
-                    <div class="list-card"><div style="flex:1;"><h2>adderall.ir</h2><div class="tags"></div></div><button class="copy-btn" onclick="copyAddr('wss://adderall.ir')" data-i18n="btn_copy">アドレスコピー</button></div>
-                    <div class="list-card"><div style="flex:1;"><h2>Lamp Lifesteal</h2><div class="tags"></div></div><button class="copy-btn" onclick="copyAddr('wss://mc.lamplifesteal.xyz')" data-i18n="btn_copy">アドレスコピー</button></div>
-                    <div class="list-card"><div style="flex:1;"><h2>VanillaMC</h2><div class="tags"></div></div><button class="copy-btn" onclick="copyAddr('wss://vanillamc.org')" data-i18n="btn_copy">アドレスコピー</button></div>
-                    <div class="list-card"><div style="flex:1;"><h2>Voidsent</h2><div class="tags"></div></div><button class="copy-btn" onclick="copyAddr('wss://mc.voidsent.net')" data-i18n="btn_copy">アドレスコピー</button></div>
-                    <div class="list-card"><div style="flex:1;"><h2>mc.dssx.uk</h2><div class="tags"></div></div><button class="copy-btn" onclick="copyAddr('wss://mc.dssx.uk')" data-i18n="btn_copy">アドレスコピー</button></div>
-                    <div class="list-card"><div style="flex:1;"><h2>xena.wtf</h2><div class="tags"></div></div><button class="copy-btn" onclick="copyAddr('wss://xena.wtf')" data-i18n="btn_copy">アドレスコピー</button></div>
-                    <div class="list-card"><div style="flex:1;"><h2>tuff.ws</h2><div class="tags"></div></div><button class="copy-btn" onclick="copyAddr('wss://tuff.ws')" data-i18n="btn_copy">アドレスコピー</button></div>
+                    <div class="list-card"><div style="flex:1;"><h2>Local Server (default)</h2><div class="tags"><span class="tag t-vanilla">Local</span></div><p class="hint" style="margin-top:6px;">Your local Eaglercraft server</p></div><button class="copy-btn" onclick="copyAddr('ws://localhost:2763')" data-i18n="btn_copy">Copy Address</button></div>
                 </div>
+                <p class="hint" style="margin-top:14px;">Add more servers by editing the server list in <code>index.html</code>.</p>
             </div>
 
             <!-- 中央画面：ダウンロード -->
             <div class="content-body" id="page-download" style="display: none; overflow-y: auto; max-height: 100%;">
                 <div class="logo-area">
-                    <h1 style="font-size: 24px; text-shadow: 2px 2px 4px rgba(0,0,0,0.8);" data-i18n="dl_h">ファイルダウンロード</h1>
-                    <div class="launcher-sub-title" style="color: #ffffff;" data-i18n="dl_s">ゲーム・クライアントのHTMLファイルを1つずつ保存できます。</div>
+                    <h1 style="font-size: 24px; text-shadow: 2px 2px 4px rgba(0,0,0,0.8);" data-i18n="dl_h">Downloads</h1>
+                    <div class="launcher-sub-title" style="color: #ffffff;" data-i18n="dl_s">Client files you add to the launcher will appear here.</div>
                 </div>
-                <input type="text" id="dlSearch" class="dl-search" data-i18n-ph="dl_ph" placeholder="ファイル名で検索...">
+                <input type="text" id="dlSearch" class="dl-search" data-i18n-ph="dl_ph" placeholder="Search files...">
                 <div class="hint" id="dlCount"></div>
                 <div class="dl-list" id="dlList"></div>
             </div>
 
             <!-- 中央画面：設定 -->
             <div class="content-body" id="page-settings" style="display: none; overflow-y: auto; max-height: 100%;">
-                <div class="logo-area"><h1 style="font-size:28px;" data-i18n="set_h">ランチャー設定</h1><div class="launcher-sub-title" data-i18n="set_s">システム設定</div></div>
+                <div class="logo-area"><h1 style="font-size:28px;" data-i18n="set_h">Launcher Settings</h1><div class="launcher-sub-title" data-i18n="set_s">System settings</div></div>
                 <div class="setting-card">
-                    <h2 data-i18n="lang_h">言語設定</h2>
-                    <select id="langSelect" class="setting-select"><option value="ja">日本語</option><option value="en">English</option></select>
-                    <p class="hint" data-i18n="lang_note">ランチャーの表示言語を切り替えます。ゲーム内の言語はゲーム側の設定で変更してください。</p>
-                    <h2 data-i18n="bg_h">背景設定</h2>
+                    <h2 data-i18n="lang_h">Language</h2>
+                    <select id="langSelect" class="setting-select"><option value="en" selected>English</option></select>
+                    <p class="hint" data-i18n="lang_note">Launcher language (Japanese removed for this build).</p>
+                    <h2 data-i18n="bg_h">Background</h2>
                     <div class="swatches" id="bgSwatches"></div>
                     <div class="bg-row">
-                        <label class="copy-btn" for="bgFile" data-i18n="bg_upload">画像を選ぶ</label>
+                        <label class="copy-btn" for="bgFile" data-i18n="bg_upload">Choose Image</label>
                         <input type="file" id="bgFile" accept="image/*" hidden>
-                        <button class="copy-btn" id="bgReset" style="background:#555;" data-i18n="bg_reset">リセット</button>
+                        <button class="copy-btn" id="bgReset" style="background:#555;" data-i18n="bg_reset">Reset</button>
                     </div>
                     <div class="bg-row">
-                        <input type="text" id="bgUrl" class="dl-search" style="margin-top: 0; width: 260px;" data-i18n-ph="bg_url_ph" placeholder="画像のURL（https://...）">
-                        <button class="copy-btn" id="bgUrlBtn" data-i18n="bg_url_btn">URLで設定</button>
+                        <input type="text" id="bgUrl" class="dl-search" style="margin-top: 0; width: 260px;" data-i18n-ph="bg_url_ph" placeholder="Image URL (https://...)">
+                        <button class="copy-btn" id="bgUrlBtn" data-i18n="bg_url_btn">Set URL</button>
                     </div>
-                    <p class="hint" data-i18n="bg_hint">色を選ぶか、画像のファイルやURLを設定できます（このブラウザに保存されます）。</p>
-                    <h2 data-i18n="dbg_h">保存データの確認</h2>
-                    <p class="hint" data-i18n="dbg_note">ゲーム内で名前を変更した直後に押してください。キー名・長さ・先頭60文字だけが表示されます。</p>
+                    <p class="hint" data-i18n="bg_hint">Pick a color or set a custom image (saved in this browser).</p>
+                    <h2 data-i18n="dbg_h">Saved Data Debug</h2>
+                    <p class="hint" data-i18n="dbg_note">Shows localStorage keys/values for debugging (name, length, first 60 chars).</p>
                     <div class="bg-row">
-                        <button class="copy-btn" id="dbgBtn" data-i18n="dbg_btn">確認する</button>
-                        <button class="copy-btn" id="dbgCopy" style="background:#555;" data-i18n="dbg_copy">コピー</button>
+                        <button class="copy-btn" id="dbgBtn" data-i18n="dbg_btn">Check</button>
+                        <button class="copy-btn" id="dbgCopy" style="background:#555;" data-i18n="dbg_copy">Copy</button>
                     </div>
                     <textarea id="dbgOut" class="dbg-out" readonly rows="8"></textarea>
                 </div>
                 <div class="setting-card">
-                    <h2 data-i18n="repo_h">GitHubリポジトリ</h2>
-                    <p class="hint" data-i18n="repo_p">このランチャー（Apex-Launcher）のファイルを管理している、GitHubのリポジトリです。最新のファイルを確認したいときに、開いてください。</p>
-                    <div class="url-box" id="repoUrl">https://github.com/BATTA-JP-sub/Apex-launcher</div>
+                    <h2 data-i18n="repo_h">Repository</h2>
+                    <p class="hint" data-i18n="repo_p">Cipher Launcher project repository.</p>
+                    <div class="url-box" id="repoUrl">https://github.com/</div>
                     <div class="bg-row">
-                        <a class="copy-btn repo-link" href="https://github.com/BATTA-JP-sub/Apex-launcher" target="_blank" rel="noopener noreferrer" data-i18n="btn_open">開く</a>
-                        <button class="copy-btn" style="background:#555555;" onclick="copyAddr('https://github.com/BATTA-JP-sub/Apex-launcher')" data-i18n="btn_copy_url">URLをコピー</button>
+                        <a class="copy-btn repo-link" href="https://github.com/" target="_blank" rel="noopener noreferrer" data-i18n="btn_open">Open</a>
+                        <button class="copy-btn" style="background:#555555;" onclick="copyAddr('https://github.com/')" data-i18n="btn_copy_url">Copy URL</button>
                     </div>
                 </div>
-                <div class="news-card"><h2 id="appVersion">Version 1.2.7</h2><p data-i18n="ver_p">Apex-Launcher は、WebベースのマインクラフトHTMLファイルを素早く整理して快適に遊ぶための個人用カスタムランチャーです。</p></div>
+                <div class="news-card"><h2 id="appVersion">Cipher Launcher v0.1</h2><p data-i18n="ver_p">Cipher Launcher is a simple Eaglercraft client launcher. Add your client builds and play.</p></div>
             </div>
         </div>
 
@@ -402,196 +388,27 @@
         <div class="play-bar">
             <div class="version-selector-container">
                 <select class="version-selector" id="versionSelect">
-                    <!-- 最新: 26.x クライアント -->
-                    <option value="eaglercraft-26.3.html">eaglercraft-26.3.html</option>
-                    <option value="eaglercraft-26.2-wispcraft.html">eaglercraft-26.2-wispcraft.html</option>
-                    <option value="eaglercraft-26.2.html">eaglercraft-26.2.html</option>
-                    <option value="eaglercraft-26.1.2-WASM_Novix.html">eaglercraft-26.1.2-WASM_Novix.html</option>
-                    <option value="Novix_26.1.2.html">Novix_26.1.2.html</option>
-                    
-                    <!-- 1.21.x -->
-                    <option value="Eaglercraft 1.21.11 WASM.html">Eaglercraft 1.21.11 WASM.html</option>
-                    <option value="Eaglercraft-1-21-11_wasm.html">Eaglercraft-1-21-11_wasm.html</option>
-                    
-                    <!-- 1.20.x -->
-                    <option value="Eaglercraft_1.20.6_WASM-GC.html">Eaglercraft_1.20.6_WASM-GC.html</option>
-                    
-                    <!-- 1.17.x -->
-                    <option value="eaglercraft-1.17-wasm_gc.html">eaglercraft-1.17-wasm_gc.html</option>
-                    
-                    <!-- 1.16.x -->
-                    <option value="Eaglercraft 1.16.5 WASM.html">Eaglercraft 1.16.5 WASM.html</option>
-                    <option value="eaglercraft-1.16.5-wasm-gc.html">eaglercraft-1.16.5-wasm-gc.html</option>
-                    
-                    <!-- 1.15.x -->
-                    <option value="Eaglercraft-1.15.2-JS.html">Eaglercraft-1.15.2-JS.html</option>
-                    <option value="Eaglercraft-1.15.2-WASM_GC.html">Eaglercraft-1.15.2-WASM_GC.html</option>
-                    
-                    <!-- 1.14.x -->
-                    <option value="Eaglercraft_1.14.4_WASM-GC.html">Eaglercraft_1.14.4_WASM-GC.html</option>
-                    <option value="Eaglercraft_1.14.4_WASM-GC_U1.html">Eaglercraft_1.14.4_WASM-GC_U1.html</option>
-                    
-                    <!-- 1.13.x -->
-                    <option value="Eaglercraft 1.13.2-WASM.html">Eaglercraft 1.13.2-WASM.html</option>
-                    <option value="Eaglercraft-1.13.2-JS.html">Eaglercraft-1.13.2-JS.html</option>
-                    
-                    <option value="wispcraft-Eaglercraft_1.12.2-WASM-GC.html">wispcraft-Eaglercraft_1.12.2-WASM-GC.html</option>
-                    <option value="Eaglercraft_1.12.2-WASM-GC.html">Eaglercraft_1.12.2-WASM-GC.html</option>
-                    <option value="wispcraft-Eaglercraft-1.12.html">wispcraft-Eaglercraft-1.12.html</option>
-                    <option value="Eaglercraft-1.12.html">Eaglercraft-1.12.html</option>
-                    <option value="Eaglercraft_1.12_Javascript.html">Eaglercraft_1.12_Javascript.html</option>
-                    
-                    <option value="Eaglercraft-1.11.2.html">Eaglercraft-1.11.2.html</option>
-                    
-                    <option value="wispcraft-Eaglercraft 1.8.8 .html">wispcraft-Eaglercraft 1.8.8 .html</option>
-                    <option value="Eaglercraft 1.8.8 .html">Eaglercraft 1.8.8 .html</option>
-                    <option value="wispcraft-EaglercraftX_1.8_WASM-GC.html">wispcraft-EaglercraftX_1.8_WASM-GC.html</option>
-                    <option value="EaglercraftX_1.8_WASM-GC.html">EaglercraftX_1.8_WASM-GC.html</option>
-                    <option value="Koneclient-1.8.8.html">Koneclient-1.8.8.html</option>
-                    <option value="PixelClient 1.8.8 JS.html">PixelClient 1.8.8 JS.html</option>
-                    <option value="Eaglercraft 1.7.10-Javascript.html">Eaglercraft 1.7.10-Javascript.html</option>
-                    <option value="Eaglercraft-1.7-wasm.html">Eaglercraft-1.7-wasm.html</option>
-                    <option value="Eaglercraft 1.6.4.html">Eaglercraft 1.6.4.html</option>
-                    <option value="Eaglercraft-1.6.4-Forge-WASM.html">Eaglercraft-1.6.4-Forge-WASM.html</option>
-                    <option value="Eaglercraft-1.6.4-Forge.html">Eaglercraft-1.6.4-Forge.html</option>
-                    <option value="1.5.2.html">1.5.2.html</option>
-                    <option value="Eaglercraft-1.5.2.html">Eaglercraft-1.5.2.html</option>
-                    <option value="Eaglercraft-1.5.2-WASM-GC.html">Eaglercraft-1.5.2-WASM-GC.html</option>
-                    
-                    <option value="Eaglercraft_1.4.7-JS.html">Eaglercraft_1.4.7-JS.html</option>
-                    <option value="Eaglercraft_1.4.7-WASM.html">Eaglercraft_1.4.7-WASM.html</option>
-                    <option value="Eaglercraft_1_3_2.html">Eaglercraft_1_3_2.html</option>
-                    <option value="Eaglercraft_1.2.5_JS.html">Eaglercraft_1.2.5_JS.html</option>
-                    <option value="Eaglercraft_1.2.5_wasm.html">Eaglercraft_1.2.5_wasm.html</option>
-                    <option value="Eaglercraft_1.2.3_JS.html">Eaglercraft_1.2.3_JS.html</option>
-                    <option value="Eaglercraft_1.2.3_WASM-GC.html">Eaglercraft_1.2.3_WASM-GC.html</option>
-                    <option value="Eaglercraft_1.1.html">Eaglercraft_1.1.html</option>
-                    <option value="Eaglercraft-1.0.html">Eaglercraft-1.0.html</option>
-                    <option value="Eaglercraft-1.0-WASM-GC.html">Eaglercraft-1.0-WASM-GC.html</option>
-                    <option value="Eaglercraft_1_0_0.html">Eaglercraft_1_0_0.html</option>
-                    
-                    <option value="Eaglercraft_Beta_1.9_pre_5.html">Eaglercraft_Beta_1.9_pre_5.html</option>
-                    <option value="Eaglercraft_Beta_1.9_pre_5_WASM.html">Eaglercraft_Beta_1.9_pre_5_WASM.html</option>
-                    <option value="Eaglercraft_beta 1.8.1_WASM.html">Eaglercraft_beta 1.8.1_WASM.html</option>
-                    <option value="Eaglercraft beta 1.8.1.html">Eaglercraft beta 1.8.1.html</option>
-                    <option value="Beta_1.7.3.html">Beta_1.7.3.html</option>
-                    <option value="Beta-1.6.4.html">Beta-1.6.4.html</option>
-                    <option value="Eaglercraft beta 1.6-tb3-wasm.html">Eaglercraft beta 1.6-tb3-wasm.html</option>
-                    <option value="Eaglercraft beta 1.6-tb3.html">Eaglercraft beta 1.6-tb3.html</option>
-                    <option value="Eaglercraft Beta 1.5_01.html">Eaglercraft Beta 1.5_01.html</option>
-                    <option value="Eaglercraft Beta 1.4.html">Eaglercraft Beta 1.4.html</option>
-                    <option value="Eaglercraft_Beta_1.4_01.html">Eaglercraft_Beta_1.4_01.html</option>
-                    <option value="Eaglercraft-Beta-1.3-JS.html">Eaglercraft-Beta-1.3-JS.html</option>
-                    <option value="Eaglercraft-Beta-1.3-WASM.html">Eaglercraft-Beta-1.3-WASM.html</option>
-                    <option value="eaglercraft-beta-1.3.html">eaglercraft-beta-1.3.html</option>
-                    <option value="Eaglercraft_Beta-1.2_02.html">Eaglercraft_Beta-1.2_02.html</option>
-                    <option value="Eaglercraft_Beta_1.1_02-JAVS.html">Eaglercraft_Beta_1.1_02-JAVS.html</option>
-                    <option value="Eaglercraft_Beta_1.0.2.html">Eaglercraft_Beta_1.0.2.html</option>
-                    <option value="Eaglercraft_b1.1.html">Eaglercraft_b1.1.html</option>
-                    <option value="eaglercraft-alpha-1.2.6-WASM.html">eaglercraft-alpha-1.2.6-WASM.html</option>
-                    <option value="eaglercraft-alpha-1.2.6.html">eaglercraft-alpha-1.2.6.html</option>
-                    <option value="Eaglercraft alpha 1.0.16_02-JS.html">Eaglercraft alpha 1.0.16_02-JS.html</option>
-                    <option value="Eaglercraft alpha 1.0.16_02-WASM.html">Eaglercraft alpha 1.0.16_02-WASM.html</option>
-                    <option value="Eaglercraft_Alpha_1.1.2_01.html">Eaglercraft_Alpha_1.1.2_01.html</option>
-                    <option value="Eaglercraft Alpha 1.0.6_03.html">Eaglercraft Alpha 1.0.6_03.html</option>
-                    <option value="Alpha 1.0.4-JS.html">Alpha 1.0.4-JS.html</option>
-                    <option value="Alpha 1.0.1_01-JS.html">Alpha 1.0.1_01-JS.html</option>
-                    
-                    <option value="infdev-wasm-gc.html">infdev-wasm-gc.html</option>
-                    <option value="eagler-indev.html">eagler-indev.html</option>
-                    <option value="Eaglercraft Indev 20100219-JS.html">Eaglercraft Indev 20100219-JS.html</option>
-                    <option value="Eaglercraft Indev 20100219-WASM.html">Eaglercraft Indev 20100219-WASM.html</option>
-                    <option value="Eaglercraft_indev 20100223_JS.html">Eaglercraft_indev 20100223_JS.html</option>
-                    <option value="Eaglercraft_indev 20100223_WASM.html">Eaglercraft_indev 20100223_WASM.html</option>
-                    <option value="Eaglercraft_indev_20100233-wasm.html">Eaglercraft_indev_20100233-wasm.html</option>
-                    <option value="Eaglercraft_indev_20100233.html">Eaglercraft_indev_20100233.html</option>
-                    <option value="Indev_20100214_JS.html">Indev_20100214_JS.html</option>
-                    <option value="Indev_20100214_WASM-GC.html">Indev_20100214_WASM-GC.html</option>
-                    
-                    <option value="Classic 0.30-JS.html">Classic 0.30-JS.html</option>
-                    <option value="classic-0.30_WASM.html">classic-0.30_WASM.html</option>
-                    <option value="Classic 0.25_5-JS.html">Classic 0.25_5-JS.html</option>
-                    <option value="Classic 0.25_5-WASM.html">Classic 0.25_5-WASM.html</option>
-                    <option value="Classic 0.24_3-JS.html">Classic 0.24_3-JS.html</option>
-                    <option value="Classic 0.24_3-WASM.html">Classic 0.24_3-WASM.html</option>
-                    <option value="Classic 0.0.23a_01-JS.html">Classic 0.0.23a_01-JS.html</option>
-                    <option value="Classic 0.0.23a_01-WASM.html">Classic 0.0.23a_01-WASM.html</option>
-                    <option value="Classic 0.0.22a_5-JS.html">Classic 0.0.22a_5-JS.html</option>
-                    <option value="Classic 0.0.22a_5-WASM.html">Classic 0.0.22a_5-WASM.html</option>
-                    <option value="Classic 0.0.21a-JS.html">Classic 0.0.21a-JS.html</option>
-                    <option value="Classic 0.0.21a-WASM.html">Classic 0.0.21a-WASM.html</option>
-                    <option value="Classic 0.0.20_2-JS.html">Classic 0.0.20_2-JS.html</option>
-                    <option value="Classic 0.0.20_2-WASM.html">Classic 0.0.20_2-WASM.html</option>
-                    <option value="Classic 0.0.19a_6-JS.html">Classic 0.0.19a_6-JS.html</option>
-                    <option value="Classic 0.0.19a_6-WASM.html">Classic 0.0.19a_6-WASM.html</option>
-                    <option value="Classic 0.0.18a_2-JS.html">Classic 0.0.18a_2-JS.html</option>
-                    <option value="Classic 0.0.18a_2-WASM.html">Classic 0.0.18a_2-WASM.html</option>
-                    <option value="Classic 0.0.17a-JS.html">Classic 0.0.17a-JS.html</option>
-                    <option value="Classic 0.0.17a-WASM.html">Classic 0.0.17a-WASM.html</option>
-                    <option value="Classic 0.0.16a_2-JS.html">Classic 0.0.16a_2-JS.html</option>
-                    <option value="Classic 0.0.16a_2-WASM.html">Classic 0.0.16a_2-WASM.html</option>
-                    <option value="Classic 0.0.15a-JS.html">Classic 0.0.15a-JS.html</option>
-                    <option value="Classic 0.0.15a-WASM.html">Classic 0.0.15a-WASM.html</option>
-                    <option value="Classic 0.0.14a_8-JS.html">Classic 0.0.14a_8-JS.html</option>
-                    <option value="Classic 0.0.14a_8-WASM.html">Classic 0.0.14a_8-WASM.html</option>
-                    <option value="Classic 0.0.13a_3-JS.html">Classic 0.0.13a_3-JS.html</option>
-                    <option value="Classic 0.0.13a_3-WASM.html">Classic 0.0.13a_3-WASM.html</option>
-                    <option value="Classic 0.0.12a_3-JS.html">Classic 0.0.12a_3-JS.html</option>
-                    <option value="Classic 0.0.12a_3-WASM.html">Classic 0.0.12a_3-WASM.html</option>
-                    <option value="Classic 0.0.11a-JS.html">Classic 0.0.11a-JS.html</option>
-                    <option value="Classic 0.0.11a-WASM.html">Classic 0.0.11a-WASM.html</option>
-                    
-                    <option value="pre-release-160052.html">pre-release-160052.html</option>
-                    <option value="rd-161348-JS.html">rd-161348-JS.html</option>
-                    <option value="rd-161348-WASM.html">rd-161348-WASM.html</option>
-                    <option value="rd-160052-JS.html">rd-160052-JS.html</option>
-                    <option value="rd-132328-JS.html">rd-132328-JS.html</option>
-                    <option value="rd-132328-WASM.html">rd-132328-WASM.html</option>
-                    <option value="rd-132211-JS.html">rd-132211-JS.html</option>
-                    <option value="rd-132211-WASM.html">rd-132211-WASM.html</option>
-                    <option value="rd-131655-JS.html">rd-131655-JS.html</option>
-                    <option value="rd-131655-WASM.html">rd-131655-WASM.html</option>
-                    
-                    <option value="Aero Client JS.html">Aero Client JS.html</option>
-                    <option value="EB Client Nextgen CU4.html">EB Client Nextgen CU4.html</option>
-                    <option value="Eaglercraft Mobile.html">Eaglercraft Mobile.html</option>
-                    <option value="Eaglercraft Scratch.html">Eaglercraft Scratch.html</option>
-                    <option value="Eaglercraft-Scratch.html">Eaglercraft-Scratch.html</option>
-                    <option value="EaglercraftZ.html">EaglercraftZ.html</option>
-                    <option value="eaglercraftx-194.html">eaglercraftx-194.html</option>
-                    <option value="Eaglet.html">Eaglet.html</option>
-                    <option value="EagletWithNormalResources.html">EagletWithNormalResources.html</option>
-                    <option value="EaglyMC.html">EaglyMC.html</option>
-                    <option value="Eclipse Client.html">Eclipse Client.html</option>
-                    <option value="Mega Client-JS.html">Mega Client-JS.html</option>
-                    <option value="Minicraft.html">Minicraft.html</option>
-                    <option value="Myven-Client-WASM.html">Myven-Client-WASM.html</option>
-                    <option value="N0VA CLIENT.html">N0VA CLIENT.html</option>
-                    <option value="Precision.html">Precision.html</option>
-                    <option value="Prism-Client.html">Prism-Client.html</option>
-                    <option value="Tuff_Client_WASM.html">Tuff_Client_WASM.html</option>
-                    <option value="Water Client.html">Water Client.html</option>
-                    <option value="incari client.html">incari client.html </option>
-                    <option value="eaglercraft-forge-1.0-js.html">eaglercraft-forge-1.0-js.html</option>
-                    <option value="eaglercraft-forge-1.0-wasm.html">eaglercraft-forge-1.0-wasm.html</option>
-                    <option value="injector.html">injector.html</option>
-                    <option value="mc4k.html">mc4k.html</option>
-                    <option value="Eaglercraft-4k-JS.html">Eaglercraft-4k-JS.html</option>
+                    <option value="" disabled selected>No clients added (edit index.html to add builds)</option>
+                    <!-- Add your Eaglercraft client builds here, e.g.:
+                    <option value="clients/1.8.8.html">Eaglercraft 1.8.8</option>
+                    <option value="clients/1.12.2.html">Eaglercraft 1.12.2</option>
+                    <option value="clients/1.5.2.html">Eaglercraft 1.5.2</option>
+                    -->
                 </select>
                 <div class="vs" id="vs">
                     <button type="button" class="vs-btn" id="vsBtn"><img class="grass-icon" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org/2000/svg%27%20viewBox%3D%270%200%2016%2016%27%20shape-rendering%3D%27crispEdges%27%3E%3Cpath%20fill%3D%27%23754321%27%20d%3D%27M1%204h14v11H1z%27%2F%3E%3Cpath%20fill%3D%27%234b9b35%27%20d%3D%27M1%202h14v4H1z%27%2F%3E%3Cpath%20fill%3D%27%2365b947%27%20d%3D%27M1%201h14v3H1z%27%2F%3E%3Cpath%20fill%3D%27%23347d2b%27%20d%3D%27M1%204h14v2H1z%27%2F%3E%3Cpath%20fill%3D%27%238b5a2b%27%20d%3D%27M2%207h3v2H2zm7%202h2v2H9zm3-2h2v2h-2zM3%2012h2v2H3zm8%201h3v1h-3z%27%2F%3E%3Cpath%20fill%3D%27%23a36a35%27%20d%3D%27M6%207h2v2H6zm5%204h2v2h-2z%27%2F%3E%3C%2Fsvg%3E" alt="" aria-hidden="true"><span class="vs-label" id="vsLabel"></span><span id="vsBadge"></span><span class="vs-caret">▲</span></button>
                     <div class="vs-pop" id="vsPop">
-                        <input type="text" class="vs-search" id="vsSearch" data-i18n-ph="dl_ph" placeholder="ファイル名で検索...">
+                        <input type="text" class="vs-search" id="vsSearch" data-i18n-ph="dl_ph" placeholder="Search files...">
                         <div class="vs-list" id="vsList"></div>
                     </div>
                 </div>
             </div>
 
-            <button class="play-button" onclick="launchGame()" data-i18n="play">プレイ</button>
+            <button class="play-button" onclick="launchGame()" data-i18n="play">Play</button>
 
             <div class="user-profile">
                 <div class="avatar"></div>
-                <input type="text" class="name-input" id="playerNameInput" value="Player_name" data-i18n-ph="name_ph" placeholder="名前を入力...">
+                <input type="text" class="name-input" id="playerNameInput" value="Player_name" data-i18n-ph="name_ph" placeholder="Player name...">
             </div>
         </div>
     </div>
@@ -602,14 +419,17 @@
             <div class="sk3d-stage" id="sk3dStage"><div class="sk3d-model" id="sk3dModel"></div></div>
             <div class="skin-name" id="sk3dName"></div>
             <div class="bg-row">
-                <button class="copy-btn" id="sk3dDl" data-i18n="btn_download">ダウンロード</button>
-                <button class="copy-btn" id="sk3dClose" style="background:#555555;" data-i18n="sk_close">閉じる</button>
+                <button class="copy-btn" id="sk3dDl" data-i18n="btn_download">Download</button>
+                <button class="copy-btn" id="sk3dClose" style="background:#555555;" data-i18n="sk_close">Close</button>
             </div>
-            <p class="hint" data-i18n="sk3d_hint">ドラッグで回転できます</p>
+            <p class="hint" data-i18n="sk3d_hint">Drag to rotate</p>
         </div>
     </div>
 
     <script>
+        // Cipher Launcher config
+        const DEFAULT_SERVER = 'ws://localhost:2763';
+
         // ===== エラーが出たとき、画面の下に内容を表示する（原因調べ用） =====
         (function errorBar() {
             function show(msg) {
@@ -724,7 +544,7 @@
         ['エルフ',T1,'#e6d890',2,'#3a7a4a','#d8c070','#5a4a2a','#3a2a1a',1,''],
         ['ドワーフ',T3,'#b8601a',1,'#8a5a2a','#d8a030','#4a3a2a','#2a2a2a',1,'helm:#8a8a8a,beard:#b8601a'],
         ['魔女',T1,'#6a2a8a',2,'#2a1a4a','#b84ad8','#2a1a3a','#111111',1,'cap:#2a1a4a'],
-        ['狩人',T2,'#4a3a1a',1,'#3a6a2a','#8a6a2a','#5a4a2a','#3a2a1a',0,'hood:#3a6a2a'],
+        ['狩 players',T2,'#4a3a1a',1,'#3a6a2a','#8a6a2a','#5a4a2a','#3a2a1a',0,'hood:#3a6a2a'],
         ['氷の戦士','#cfe8ff','#ffffff',3,'#6ab0e8','#ffffff','#3a6aa8','#2a4a78',1,'helm:#bfe6ff'],
         ['炎の戦士',T3,'#ff7a1a',3,'#c9302a','#ffcf30','#4a1a1a','#2a1010',1,''],
         ['白忍者',T2,'',0,'#e8e8e8','#3a3a3a','#e8e8e8','#aaaaaa',1,'ninja:#e8e8e8'],
@@ -844,35 +664,37 @@
         const I18N = {
             ja: {
                 nav_client:'クライアント', nav_skin:'スキン管理', nav_server:'サーバーリスト', nav_settings:'設定',
-                home_h:'Apex-Launcher へようこそ', home_p:'プレイヤー名を入力し、リストからファイルを選択したら「プレイ」を押してください！',
+                home_h:'Welcome to Cipher Launcher', home_p:'Enter a username, pick a client version, and press Play.',
                 cl_h:'カスタムクライアント', cl_s:'専用のPVP・軽量化・高機能クライアントを直接起動できます', btn_launch:'起動する',
                 sk_h:'スキン管理（50種）', sk_s:'画像をクリックで3D表示。PNGを保存して、ゲーム内のスキン設定からアップロードしてください', btn_download:'ダウンロード', sk_tip:'クリックで3D表示',
-                sv_h:'マルチサーバーリスト (17選)', sv_s:'アドレスをコピーしてゲーム内のMultiplayer設定で追加してください', btn_copy:'アドレスコピー', copied:'コピーしました！', copy_fail:'コピーに失敗しました',
+                sv_h:'マルチサーバーリスト (17選)', sv_s:'Copy addressしてゲーム内のMultiplayer設定で追加してください', btn_copy:'アドレスコピー', copied:'Copied!', copy_fail:'Copy failed',
                 set_h:'ランチャー設定', set_s:'システム設定', lang_h:'言語設定', lang_note:'ランチャーの表示言語を切り替えます。ゲーム内の言語はゲーム側の設定で変更してください。',
                 bg_h:'背景設定', bg_upload:'画像を選ぶ', bg_reset:'リセット', bg_hint:'色を選ぶか、画像のファイルやURLを設定できます（このブラウザに保存されます）。', bg_url_ph:'画像のURL（https://...）', bg_url_btn:'URLで設定', bg_url_bad:'https:// から始まる画像のURLを入力してください', bg_url_fail:'この画像を読み込めませんでした（URLが違うか、他のサイトからの表示を断られています）', bg_fail:'画像が大きすぎて保存できませんでした（今回のみ適用）',
-                ver_p:'Apex-Launcher は、WebベースのマインクラフトHTMLファイルを素早く整理して快適に遊ぶための個人用カスタムランチャーです。',
-                play:'プレイ', launching:'起動中...', name_ph:'名前を入力...',
+                ver_p:'Cipher Launcher は、WebベースのマインクラフトHTMLファイルを素早く整理して快適に遊ぶための個 players用カスタムランチャーです。',
+                play:'プレイ', launching:'Launching...', name_ph:'Player name...',
                 dbg_h:'保存データの確認', dbg_note:'ゲーム内で名前を変更した直後に押してください。キー名・長さ・先頭60文字だけが表示されます。', dbg_btn:'確認する', dbg_copy:'コピー',
-                nav_download:'ダウンロード', dl_h:'ファイルダウンロード', dl_s:'ゲーム・クライアントのHTMLファイルを1つずつ保存できます。', dl_ph:'ファイル名で検索...', dl_unit:'件', sv_refresh:'更新', sv_checking:'確認中...', sv_unavail:'取得できません', sv_people:'人', sv_f_connect:'接続できません', sv_f_noresp:'応答がありません', sv_f_format:'形式が違います', sv_s_ok:'取得成功', sv_ver_label:'対応:', sv_ver_unknown:'未確認', sv_note:'ブラウザ版（Eaglercraft）で入るときの目安：EaglercraftX 1.8（ランチャーの「1.8.8」や「1.8」）が、多くのサーバーで使えます。1.12.2 や 1.5.2 は、サーバーが対応している場合だけ入れます。カード内の「対応」は、公開リストに載っていたサーバー側のバージョンです。',
-                sk_close:'閉じる', btn_select:'選択', cl_h2:'クライアント', cl_s2:'下の選択欄から、クライアントを選んでプレイできます', cl_p:'下の選択欄には、クライアントだけが並びます。選んで「プレイ」を押してください。', btn_3d:'3D表示', sk3d_hint:'ドラッグで回転できます', my_h:'マイスキン（自分で追加）', my_add:'PNGを追加', my_note:'NovaSkinなどのサイトから、自分でダウンロードしたPNG（64×64 または 64×32）を追加できます。このブラウザの中だけに保存され、サイトには公開されません。他の人のスキンは作者の作品なので、各サイトの利用規約に従って、個人で使ってください。', my_bad:'64×64 または 64×32 のPNGだけ追加できます', my_full:'保存容量がいっぱいで保存できませんでした', my_del:'削除', repo_h:'GitHubリポジトリ', repo_p:'このランチャー（Apex-Launcher）のファイルを管理している、GitHubのリポジトリです。最新のファイルを確認したいときに、開いてください。', btn_copy_url:'URLをコピー', btn_open:'開く',
-                sk_look_h:'ユーザー名でスキンを取得', sk_look_ph:'Minecraftのユーザー名', sk_look_btn:'取得', sk_look_loading:'取得中...', sk_look_fail:'スキンを取得できませんでした（サービスに接続できません）', sk_look_bad:'ユーザー名は英数字とアンダースコアの1〜16文字で入力してください', sk_look_note:'実在するプレイヤーのスキンを、Minotarというサービスから取得します。存在しない名前は初期スキンになります。他の人のスキンはその作者の作品なので、個人で使う範囲にしてください。'
+                nav_download:'ダウンロード', dl_h:'ファイルダウンロード', dl_s:'ゲーム・クライアントのHTMLファイルを1つずつ保存できます。', dl_ph:'ファイル名で検索...', dl_unit:' files', sv_refresh:'更新', sv_checking:'Checking...', sv_unavail:'Unavailable', sv_people:' players', sv_f_connect:'Cannot connect', sv_f_noresp:'No response', sv_f_format:'Unknown format', sv_s_ok:'OK', sv_ver_label:'Versions:', sv_ver_unknown:'Unverified', sv_note:'ブラウザ版（Eaglercraft）で入るときの目安：EaglercraftX 1.8（ランチャーの「1.8.8」や「1.8」）が、多くのサーバーで使えます。1.12.2 や 1.5.2 は、サーバーが対応している場合だけ入れます。カード内の「対応」は、公開リストに載っていたサーバー側のバージョンです。',
+                sk_close:'閉じる', btn_select:'選択', cl_h2:'クライアント', cl_s2:'下の選択欄から、クライアントを選んでプレイできます', cl_p:'下の選択欄には、クライアントだけが並びます。選んで「プレイ」を押してください。', btn_3d:'3D表示', sk3d_hint:'Drag to rotate', my_h:'マイスキン（自分で追加）', my_add:'PNGを追加', my_note:'NovaSkinなどのサイトから、自分でダウンロードしたPNG（64×64 または 64×32）を追加できます。このブラウザの中だけに保存され、サイトには公開されません。他の playersのスキンは作者の作品なので、各サイトの利用規約に従って、個 playersで使ってください。', my_bad:'64×64 または 64×32 のPNGだけ追加できます', my_full:'保存容量がいっぱいで保存できませんでした', my_del:'削除', repo_h:'GitHubリポジトリ', repo_p:'Cipher Launcher project repository.', btn_copy_url:'URLをコピー', btn_open:'開く',
+                sk_look_h:'ユーザー名でスキンを取得', sk_look_ph:'Minecraftのユーザー名', sk_look_btn:'取得', sk_look_loading:'取得中...', sk_look_fail:'スキンをUnavailableでした（サービスにCannot connect）', sk_look_bad:'ユーザー名は英数字とアンダースコアの1〜16文字で入力してください', sk_look_note:'実在するプレイヤーのスキンを、Minotarというサービスから取得します。存在しない名前は初期スキンになります。他の playersのスキンはその作者の作品なので、個 playersで使う範囲にしてください。'
             },
             en: {
                 nav_client:'Clients', nav_skin:'Skins', nav_server:'Server List', nav_settings:'Settings',
-                home_h:'Welcome to Apex-Launcher', home_p:'Enter your player name, pick a file from the list, then press "Play"!',
+                home_h:'Welcome to Cipher Launcher', home_p:'Enter your player name, pick a file from the list, then press "Play"!',
                 cl_h:'Custom Clients', cl_s:'Launch PVP, lightweight and feature-rich clients directly', btn_launch:'Launch',
                 sk_h:'Skins (50)', sk_s:'Click a preview to view it in 3D. Save the PNG and upload it from the in-game skin settings.', btn_download:'Download', sk_tip:'Click to view in 3D',
                 sv_h:'Multiplayer Server List (17)', sv_s:'Copy an address and add it in the in-game Multiplayer menu', btn_copy:'Copy address', copied:'Copied!', copy_fail:'Copy failed',
                 set_h:'Launcher Settings', set_s:'System settings', lang_h:'Language', lang_note:'Changes the launcher display language. The in-game language is set inside the game.',
                 bg_h:'Background', bg_upload:'Choose image', bg_reset:'Reset', bg_hint:'Pick a color, or set an image file or URL (saved in this browser).', bg_url_ph:'Image URL (https://...)', bg_url_btn:'Set from URL', bg_url_bad:'Enter an image URL starting with https://', bg_url_fail:'Could not load this image (wrong URL, or the site blocks hotlinking).', bg_fail:'The image was too large to save (applied for this session only)',
-                ver_p:'Apex-Launcher is a personal custom launcher for organizing and quickly playing web-based Minecraft HTML files.',
-                play:'Play', launching:'Launching...', name_ph:'Enter name...',
+                ver_p:'Cipher Launcher is a personal custom launcher for organizing and quickly playing web-based Minecraft HTML files.',
+                play:'Play', launching:'Launching...', name_ph:'Player name...',
                 dbg_h:'Saved Data Check', dbg_note:'Press this right after changing your name in the game. Only key names, lengths and the first 60 characters are shown.', dbg_btn:'Check', dbg_copy:'Copy',
                 nav_download:'Downloads', dl_h:'File Downloads', dl_s:'Save the game and client HTML files one by one.', dl_ph:'Search files...', dl_unit:'files', sv_refresh:'Refresh', sv_checking:'Checking...', sv_unavail:'Unavailable', sv_people:'players', sv_f_connect:'Cannot connect', sv_f_noresp:'No response', sv_f_format:'Unknown format', sv_s_ok:'OK', sv_ver_label:'Versions:', sv_ver_unknown:'Unverified', sv_note:'Rule of thumb for the browser (Eaglercraft) client: EaglercraftX 1.8 ("1.8.8" or "1.8" in the launcher) works on most servers. 1.12.2 and 1.5.2 only work if the server supports them. "Versions" on each card is the server-side version from public listings.',
-                sk_close:'Close', btn_select:'Select', cl_h2:'Clients', cl_s2:'Pick a client from the list below and play', cl_p:'The list below shows clients only. Pick one and press "Play".', btn_3d:'View 3D', sk3d_hint:'Drag to rotate', my_h:'My Skins (add your own)', my_add:'Add PNG', my_note:'Add PNG files (64x64 or 64x32) that you downloaded yourself from sites such as NovaSkin. They are stored only in this browser and are not published on the site. Other people\'s skins are their creators\' work, so follow each site\'s terms and keep it to personal use.', my_bad:'Only 64x64 or 64x32 PNG files can be added', my_full:'Storage is full, could not save', my_del:'Delete', repo_h:'GitHub repository', repo_p:'The GitHub repository that manages the files of this launcher (Apex-Launcher). Open it when you want to check the latest files.', btn_copy_url:'Copy URL', btn_open:'Open',
+                sk_close:'Close', btn_select:'Select', cl_h2:'Clients', cl_s2:'Pick a client from the list below and play', cl_p:'The list below shows clients only. Pick one and press "Play".', btn_3d:'View 3D', sk3d_hint:'Drag to rotate', my_h:'My Skins', my_add:'Add PNG', my_note:'Add PNG files (64x64 or 64x32) that you downloaded yourself from sites such as NovaSkin. They are stored only in this browser and are not published on the site. Other people\'s skins are their creators\' work, so follow each site\'s terms and keep it to personal use.', my_bad:'Only 64x64 or 64x32 PNG files can be added', my_full:'Storage is full, could not save', my_del:'Delete', repo_h:'GitHub repository', repo_p:'The GitHub repository that manages the files of this launcher (Cipher Launcher). Open it when you want to check the latest files.', btn_copy_url:'Copy URL', btn_open:'Open',
                 sk_look_h:'Get a skin by username', sk_look_ph:'Minecraft username', sk_look_btn:'Get', sk_look_loading:'Loading...', sk_look_fail:'Could not get the skin (cannot reach the service)', sk_look_bad:'Enter 1-16 letters, digits or underscores', sk_look_note:'Fetches the skin of a real player from a service called Minotar. Unknown names return a default skin. Other people\'s skins are their creators\' work, so keep it to personal use.'
             }
         };
+        // Japanese removed for now - mirror English
+        I18N.ja = JSON.parse(JSON.stringify(I18N.en));
         const SKIN_EN = ["Knight", "Ninja", "Robot", "Pirate", "Wizard", "Farmer", "Astronaut", "Zombie", "Skeleton", "Doctor", "Chef", "Explorer", "Cyber", "Dragon Warrior", "Cat", "Panda", "Santa", "King", "Vampire", "Ghost", "Police Officer", "Firefighter", "Pilot", "Samurai", "Elf", "Dwarf", "Witch", "Hunter", "Ice Warrior", "Fire Warrior", "White Ninja", "Red Robot", "Student", "Soccer Player", "Diver", "Musician", "Cowboy", "Warrior", "Mummy", "Alien", "Scientist", "Carpenter", "Prince", "Snowman", "Pumpkin", "Idol", "Racer", "Camo", "Stealth", "Gold"];
         const TR_EN = {"PVP・軽量化クライアント": "PVP / lightweight client", "高機能・ハッククライアント": "Feature-rich / hacked client", "PVP向け軽量カスタム": "Lightweight PVP custom", "定番PVPクライアント": "Popular PVP client", "スタイリッシュUI": "Stylish UI", "FPSブースト・軽量化": "FPS boost & lightweight", "各種設定拡張版": "Extended settings edition", "チート・ユーティリティ": "Cheats & utilities", "次世代型多機能仕様": "Next-gen multi-feature build", "鮮やかなエフェクト": "Vivid effects", "WASM動作・安定化版": "WASM, stability build", "低スペックPC向け": "For low-spec PCs", "最新ベースカスタム": "Latest-base custom", "PVPコンボ特化": "Combo-PVP focused", "ズーム・ヒットボックス微調整": "Zoom & hitbox tweaks", "定番ミニゲーム鯖": "Classic minigames server", "生活・サバイバル": "Life & survival", "経済・トレード鯖": "Economy & trading", "24時間ミニゲーム": "24/7 minigames", "ルール無用無法地帯": "Lawless, no rules", "純バニラサバイバル": "Pure vanilla survival", "巨大ロビーサーバー": "Huge lobby server", "BedWars特化鯖": "BedWars specialist", "PVP練習・対戦": "PVP practice & matches", "クリエイティブ建築": "Creative building", "1v1ガチ対戦鯖": "Serious 1v1 duels", "専用アリーナ": "Dedicated arenas", "KBエイム練習鯖": "KB & aim practice", "スカイブロック": "Skyblock", "大会向け競技PVP": "Competitive tournament PVP", "ド派手ミニゲーム鯖": "Flashy minigames", "特製カスタムゲーム": "Custom-made games", "派閥争い拠点破壊": "Faction wars & base raiding", "カジュアル戦闘鯖": "Casual combat", "マイクラ銃撃戦鯖": "Gunfight server", "公式無法アナーキー": "Official anarchy", "建築中心の生活鯖": "Building-focused survival", "まったり農業街開拓": "Relaxed farming & towns", "貿易システム経済鯖": "Trade-system economy", "初心者歓迎生活鯖": "Beginner-friendly survival", "完全チート不問破壊": "Cheats allowed, total chaos", "天空サバイバル": "Sky survival", "無法開拓サバイバル": "Lawless frontier survival", "建国システム経済鯖": "Nation-building economy", "古き良き生活鯖": "Old-school survival", "大規模サーバー": "Large server", "公開サーバー": "Public server", "アナーキー系": "Anarchy", "Java・Bedrockも対応": "Java & Bedrock supported", "サバイバル・ミニゲーム": "Survival & minigames"};
         let LANG = 'ja';
@@ -1032,7 +854,8 @@
         // ===== ダウンロードページ（バージョン選択の一覧から生成） =====
         (function buildDownloadPage() {
             const list = document.getElementById('dlList'), search = document.getElementById('dlSearch'), seen = new Set();
-            Array.from(document.getElementById('versionSelect').options).forEach(o => {
+            const selEl = document.getElementById('versionSelect');
+            Array.from(selEl.options).forEach(o => {
                 if (seen.has(o.value)) return; seen.add(o.value);
                 const row = document.createElement('div'), nm = document.createElement('span'), a = document.createElement('a');
                 row.className = 'dl-row'; row.dataset.n = o.value.toLowerCase();
@@ -1050,7 +873,7 @@
             setLang(LANG);
         })();
 
-        // ===== サーバーの人数・アイコン取得（Eaglerの "Accept: MOTD" クエリ） =====
+        // ===== サーバーの players数・アイコン取得（Eaglerの "Accept: MOTD" クエリ） =====
         function pingServer(addr, timeout) {
             return new Promise(resolve => {
                 let ws, done = false, info = null, opened = false, raw = null, timer;
@@ -1106,7 +929,7 @@
                     el.appendChild(document.createTextNode(el.dataset.on + ' / ' + el.dataset.max + ' ' + t('sv_people')));
                 } else if (st === 'fail') {
                     el.style.color = '#f07878';
-                    el.appendChild(document.createTextNode('接続できません'));
+                    el.appendChild(document.createTextNode('Cannot connect'));
                 } else {
                     el.style.color = '#aaaaaa';
                     el.appendChild(document.createTextNode(t('sv_checking')));
@@ -1127,7 +950,7 @@
             };
             let busy = false;
             const pad = n => String(n).padStart(2, '0');
-            // auto=true のときは「確認中...」に戻さず、前の表示を残したまま静かに更新する
+            // auto=true のときは「Checking...」に戻さず、前の表示を残したまま静かに更新する
             const refresh = auto => {
                 if (busy) return;
                 busy = true;
@@ -1315,7 +1138,7 @@
             const TAGS = {
                 pvp: ['PVP', 'PVP'], anarchy: ['アナーキー', 'Anarchy'], semi: ['セミアナーキー', 'Semi-Anarchy'], survival: ['サバイバル', 'Survival'],
                  bedwars: ['ベッドウォーズ', 'Bedwars'], skyblock: ['スカイブロック', 'Skyblock'], oneblock: ['ワンブロック', 'Oneblock'], factions: ['ファクション', 'Factions'],  large: ['大規模', 'Large'], cross: ['Java・Bedrock対応', 'Java & Bedrock'],
-                lifesteal: ['ライフスティール', 'Lifesteal'], practice: ['プラクティス', 'Practice'], vanilla: ['バニラ', 'Vanilla'], unknown: ['未確認', 'Unverified']
+                lifesteal: ['ライフスティール', 'Lifesteal'], practice: ['プラクティス', 'Practice'], vanilla: ['バニラ', 'Vanilla'], unknown: ['Unverified', 'Unverified']
             };
             const SV_TAGS = {
                 'wss://mc.arch.lol': ['large', 'survival', 'pvp', 'bedwars', 'skyblock', 'oneblock'],
@@ -1432,15 +1255,20 @@
             updateBtn(); setLang(LANG);
         })();
 
-        // 起動・名前同期処理
+        // Launch selected client
         function launchGame() {
             const selectEl = document.getElementById('versionSelect');
-            const targetHtml = selectEl.value;
+            const targetHtml = selectEl ? selectEl.value : '';
 
             let username = document.getElementById('playerNameInput').value.trim();
             if (!username) username = "Player";
 
-            try { localStorage.setItem('BattaLauncher_LastUsername', username); } catch (e) {}
+            if (!targetHtml) {
+                alert('No client builds are configured yet.\n\nAdd your Eaglercraft client files (e.g. 1.8.8 / 1.12.2 / 1.5.2) to this folder, then add them to the version list in index.html.');
+                return;
+            }
+
+            try { localStorage.setItem('CipherLauncher_LastUsername', username); } catch (e) {}
 
             const keys = [
                 'username', 'profile_username', 'eagler_username', 'wispcraft_username',
@@ -1461,8 +1289,12 @@
             btn.style.borderBottomColor = '#444';
             btn.disabled = true;
 
+            const target = (targetHtml.includes('/') || targetHtml.startsWith('http'))
+                ? targetHtml
+                : ('game/' + encodeURIComponent(targetHtml));
+
             patchProfileName(username).finally(() => {
-                setTimeout(() => { window.location.href = 'game/' + encodeURIComponent(targetHtml); }, 1000);
+                setTimeout(() => { window.location.href = target; }, 600);
             });
         }
     </script>
