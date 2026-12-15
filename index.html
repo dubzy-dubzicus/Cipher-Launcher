@@ -89,6 +89,10 @@
     .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #cfe8c2; margin-bottom: 14px; }
     .hero-eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: #7bdc5a; box-shadow: 0 0 0 4px rgba(123,220,90,0.12); }
     .hero-title { margin: 0; font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; color: #f5f5f5; text-shadow: 0 3px 0 rgba(0,0,0,0.25); }
+    .hero-title-row { display: flex; align-items: center; gap: 16px; }
+    .hero-icon { width: 64px; height: 64px; border-radius: 8px; overflow: hidden; border: 1px solid rgba(255,255,255,0.25); background: rgba(0,0,0,0.35); box-shadow: 0 6px 16px rgba(0,0,0,0.4); flex-shrink: 0; }
+    .hero-icon[hidden] { display: none; }
+    .hero-icon img { width: 100%; height: 100%; object-fit: cover; }
     .hero-sub { margin-top: 14px; font-size: 18px; color: #d8ddd4; font-weight: 500; }
     .hero-meta { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
     .chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; font-size: 13px; color: #e6e6e6; backdrop-filter: blur(2px); }
@@ -154,7 +158,8 @@
     .install-table tbody tr:hover { background: #2b2b2b; }
     .install-table tbody tr.selected { background: #2d352a; }
     .inst-name { font-weight: 700; color: #f1f1f1; display: flex; align-items: center; gap: 12px; }
-    .inst-icon { width: 34px; height: 34px; border-radius: 4px; background: linear-gradient(180deg,#6a6a6a,#454545); border: 1px solid #5a5a5a; display: grid; place-items: center; flex-shrink: 0; color: #ddd; font-weight: 800; font-size: 11px; }
+    .inst-icon { width: 34px; height: 34px; border-radius: 4px; background: linear-gradient(180deg,#6a6a6a,#454545); border: 1px solid #5a5a5a; display: grid; place-items: center; flex-shrink: 0; color: #ddd; font-weight: 800; font-size: 11px; position: relative; overflow: hidden; }
+    .inst-icon img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: auto; }
     .inst-icon.release { background: linear-gradient(180deg,#6a9a54,#3f6f2f); border-color: #6b9960; }
     .inst-icon.old { background: linear-gradient(180deg,#8a7350,#5f4a30); border-color: #8a7350; }
     .inst-icon.client { background: linear-gradient(180deg,#5a6a8a,#3a4a66); border-color: #5f6f8f; }
@@ -317,7 +322,10 @@
             </svg>
             <div class="hero-content">
               <div class="hero-eyebrow"><span class="dot"></span><span>Eaglercraft Java Edition</span></div>
-              <h1 class="hero-title" id="heroTitle">No Client Selected</h1>
+              <div class="hero-title-row">
+                <div class="hero-icon" id="heroIcon" hidden></div>
+                <h1 class="hero-title" id="heroTitle">No Client Selected</h1>
+              </div>
               <div class="hero-sub" id="heroSub">Add Eaglercraft builds to the Versions or Clients folders, then pick one and press Play.</div>
               <div class="hero-meta">
                 <div class="chip"><span class="label">Selected:</span> <strong id="heroInstall">None</strong></div>
@@ -399,10 +407,16 @@
               <div>
                 <div style="font-size:28px; font-weight:700; color:#f1f1f1;">Versions</div>
                 <div class="page-desc">
-                  Vanilla Eaglercraft versions found in the <span class="folder-tag">Versions/</span> folder. Drop your vanilla Eagler HTML builds there and press Refresh.
+                  Vanilla Eaglercraft versions found in the <span class="folder-tag">Versions/</span> folder. Drop your vanilla Eagler HTML builds there and press Refresh. Add an image with the same name (e.g. <code>EaglercraftX_1.8.png</code> next to <code>EaglercraftX_1.8.html</code>) to show it beside the version name. One image can cover several versions: name it <code>beta 1.9, 1.0.png</code>.
                 </div>
               </div>
               <div class="toolbar">
+                <select class="version-select sort-select" style="width:190px;" onchange="setSortMode(this.value)" aria-label="Sort clients">
+                  <option value="oldest">Oldest first</option>
+                  <option value="newest">Newest first</option>
+                  <option value="name">Name (A-Z)</option>
+                  <option value="photo">Photo first</option>
+                </select>
                 <button class="btn btn-green" onclick="refreshFolders()">Refresh</button>
               </div>
             </div>
@@ -420,7 +434,7 @@
             </table>
 
             <div class="note">
-              <strong>Note:</strong> If your host doesn't allow folder listings (for example GitHub Pages), add a <code>manifest.json</code> inside the folder listing the file names, e.g. <code>["EaglercraftX_1.8.html"]</code>.
+              <strong>Note:</strong> If your host doesn't allow folder listings (for example GitHub Pages), add a <code>manifest.json</code> inside the folder listing the file names, e.g. <code>["EaglercraftX_1.8.html", "EaglercraftX_1.8.png"]</code> or <code>[{"file": "EaglercraftX_1.8.html", "icon": "EaglercraftX_1.8.png"}]</code>.
             </div>
           </div>
         </section>
@@ -432,10 +446,16 @@
               <div>
                 <div style="font-size:28px; font-weight:700; color:#f1f1f1;">Clients</div>
                 <div class="page-desc">
-                  Custom clients found in the <span class="folder-tag">Clients/</span> folder, like Tuff Client, Chromium Client and other custom Eaglercraft builds. Drop the HTML files there and press Refresh.
+                  Custom clients found in the <span class="folder-tag">Clients/</span> folder, like Tuff Client, Chromium Client and other custom Eaglercraft builds. Drop the HTML files there and press Refresh. Add an image with the same name (e.g. <code>TuffClient.png</code>) to show it beside the client name. One image can cover several versions: name it <code>beta 1.9, 1.0.png</code>.
                 </div>
               </div>
               <div class="toolbar">
+                <select class="version-select sort-select" style="width:190px;" onchange="setSortMode(this.value)" aria-label="Sort clients">
+                  <option value="oldest">Oldest first</option>
+                  <option value="newest">Newest first</option>
+                  <option value="name">Name (A-Z)</option>
+                  <option value="photo">Photo first</option>
+                </select>
                 <button class="btn btn-green" onclick="refreshFolders()">Refresh</button>
               </div>
             </div>
@@ -453,7 +473,7 @@
             </table>
 
             <div class="note">
-              <strong>Note:</strong> If your host doesn't allow folder listings (for example GitHub Pages), add a <code>manifest.json</code> inside the folder listing the file names, e.g. <code>["TuffClient.html", "ChromiumClient.html"]</code>.
+              <strong>Note:</strong> If your host doesn't allow folder listings (for example GitHub Pages), add a <code>manifest.json</code> inside the folder listing the file names, e.g. <code>["TuffClient.html", "TuffClient.png", "ChromiumClient.html", "ChromiumClient.png"]</code> or <code>[{"file": "TuffClient.html", "icon": "TuffClient.png"}]</code>.
             </div>
           </div>
         </section>
@@ -478,7 +498,12 @@
                 <ul style="margin:0; padding-left:18px; color:#cfcfcf; line-height:1.8; font-size:14px;">
                   <li>Complete UI redesign inspired by the Minecraft Launcher layout (sidebar, hero, play bar).</li>
                   <li>Clients are auto-discovered from the <strong style="color:#eee;">Versions/</strong> (vanilla Eaglercraft) and <strong style="color:#eee;">Clients/</strong> (custom clients) folders.</li>
+                  <li>Client and version images show next to the name: use the same file name as the HTML build (e.g. <code>TuffClient.png</code> for <code>TuffClient.html</code>).</li>
+                  <li>Version numbers are detected from file names and the list can be sorted oldest first, newest first, by name, or photo first.</li>
+                  <li>Era grouping: Release, Beta, Alpha, Infdev, Indev, Classic, Pre-Classic, then Rd builds.</li>
+                  <li>Images can be shared by several versions - name the image like <code>beta 1.9, 1.0.png</code> and it shows for each listed version.</li>
                   <li>Removed manual path entry - no more typing file paths.</li>
+                  <li>Clients now always open in a new tab.</li>
                   <li>Fullscreen launcher layout (no small boxed window).</li>
                   <li>Removed bundled client list and old placeholder server entries.</li>
                   <li>Rebranded to <strong style="color:#eee;">Cipher Launcher</strong> and cleaned up old UI text.</li>
@@ -520,12 +545,6 @@
                   <label style="display:flex; align-items:center; gap:10px; color:#e2e2e2; font-size:14px;">
                     <input type="checkbox" id="rememberLastInstall" onchange="savePrefs()">
                     Remember last selected client
-                  </label>
-                </div>
-                <div class="field-row">
-                  <label style="display:flex; align-items:center; gap:10px; color:#e2e2e2; font-size:14px;">
-                    <input type="checkbox" id="openInNewTab" onchange="savePrefs()">
-                    Open clients in a new tab (instead of current tab)
                   </label>
                 </div>
                 <div class="divider"></div>
@@ -587,11 +606,12 @@
     const STORAGE_KEY = "cipher_launcher_state_v2";
 
     const FOLDERS = [
-      { key: "versions", dir: "Versions", label: "Versions", kind: "Vanilla Eaglercraft version", iconClass: "release", groupLabel: "Versions (Vanilla)" },
-      { key: "clients", dir: "Clients", label: "Clients", kind: "Custom client", iconClass: "client", groupLabel: "Clients (Custom)" }
+      { key: "versions", dir: "Versions", imagesDir: "Version Images", label: "Versions", kind: "Vanilla Eaglercraft version", iconClass: "release", groupLabel: "Versions (Vanilla)" },
+      { key: "clients", dir: "Clients", imagesDir: "Client Images", label: "Clients", kind: "Custom client", iconClass: "client", groupLabel: "Clients (Custom)" }
     ];
 
     const CLIENT_FILE_RE = /\.(html?|htm)$/i;
+    const IMAGE_FILE_RE = /\.(png|jpe?g|webp|gif|svg|ico|bmp|avif)$/i;
 
     let discovered = { versions: [], clients: [] };
     let scanning = false;
@@ -605,11 +625,11 @@
             username: typeof p.username === "string" && p.username.trim() ? p.username.slice(0, 16) : "Player",
             selectedKey: typeof p.selectedKey === "string" ? p.selectedKey : "",
             rememberLastInstall: p.rememberLastInstall !== false,
-            openInNewTab: !!p.openInNewTab
+            sortMode: ["oldest", "newest", "name", "photo"].includes(p.sortMode) ? p.sortMode : "oldest"
           };
         }
       } catch (e) {}
-      return { username: "Player", selectedKey: "", rememberLastInstall: true, openInNewTab: false };
+      return { username: "Player", selectedKey: "", rememberLastInstall: true, sortMode: "oldest" };
     }
 
     let state = loadState();
@@ -627,69 +647,253 @@
         .replace(/'/g, "&#39;");
     }
 
+    // Extract a Minecraft/Eaglercraft version like 1.0, 1.12.2, 26.3, 26.1.2
+    const VERSION_RE = /(\d{1,2}\.\d{1,2}(?:\.\d{1,2})?)/;
+    const NOISE_WORDS_RE = /\b(eaglercraftx?|eagler|minecraft|version|ver|mc|client|build|release|wasm|gc|js|javascript|html?)\b/gi;
+
     function prettyName(file) {
-      let n = file.replace(CLIENT_FILE_RE, "");
-      n = n.replace(/[_\-.]+/g, " ").replace(/\s+/g, " ").trim();
-      return n || file;
+      const raw = file.replace(CLIENT_FILE_RE, "").trim();
+      if (!raw) return file;
+
+      // Treat separators between digits as dots so "1-21-11" or "1.5_01" still read as versions
+      const normalized = raw.replace(/(?<=\d)[-_](?=\d)/g, ".");
+      const m = normalized.match(VERSION_RE);
+
+      if (m) {
+        const version = m[1];
+        // Keep a meaningful client name before the version (e.g. "TuffClient 1.8.8"),
+        // but drop generic Eaglercraft noise so long names become just "1.12.2".
+        const prefix = raw.slice(0, m.index)
+          .replace(/[_\-.]+/g, " ")
+          .replace(NOISE_WORDS_RE, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+        return prefix ? prefix + " " + version : version;
+      }
+
+      return raw.replace(/[_\-.]+/g, " ").replace(/\s+/g, " ").trim() || file;
     }
 
     function isClientFile(name) {
       return !!name && CLIENT_FILE_RE.test(name) && !name.endsWith("/");
     }
 
+    function isImageFile(name) {
+      return !!name && IMAGE_FILE_RE.test(name) && !name.endsWith("/");
+    }
+
+    function encodePath(p) {
+      return p.split("/").map(encodeURIComponent).join("/");
+    }
+
+    // Find the icon image for a client file:
+    // 1) manifest override
+    // 2) same basename (TuffClient.html -> TuffClient.png)
+    // 3) an image whose name lists this version, e.g. "beta 1.9, 1.0.png"
+    //    (several versions can share one image, separated by commas)
+    // 4) a generic icon.png / default.* in the folder
+    function normalizeId(s) {
+      return String(s || "").toLowerCase().replace(/[_\-.]+/g, " ").replace(/\s+/g, " ").trim();
+    }
+
+    function imageKeys(img) {
+      return img.replace(IMAGE_FILE_RE, "").split(",").map(normalizeId).filter(Boolean);
+    }
+
+    function resolveIcon(file, name, version, imageFiles, iconOverrides) {
+      const findImage = (predicate) => {
+        const match = [...imageFiles.keys()]
+          .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+          .find(predicate);
+        return match ? imageFiles.get(match) : null;
+      };
+
+      // 1) Manifest override, e.g. { "file": "TuffClient.html", "icon": "tuff.png" }
+      if (iconOverrides && iconOverrides.has(file)) {
+        const override = iconOverrides.get(file);
+        const known = imageFiles.get(override);
+        if (known) return known;
+        return override.includes("/") ? override : null;
+      }
+
+      // 2) Image with the same name as the build (TuffClient.html -> TuffClient.png)
+      const base = file.replace(CLIENT_FILE_RE, "").toLowerCase();
+      const exact = findImage(img => img.replace(IMAGE_FILE_RE, "").toLowerCase() === base);
+      if (exact) return exact;
+
+      // 3) Image whose name lists this version, e.g. "beta 1.9, 1.0.png"
+      const ids = new Set([normalizeId(name)]);
+      if (version) ids.add(normalizeId(version.join(".")));
+      const mapped = findImage(img => imageKeys(img).some(k => ids.has(k)));
+      if (mapped) return mapped;
+
+      // 4) Generic icon.png / default.*
+      return findImage(img => /^icon\./i.test(img) || /^default\./i.test(img));
+    }
+
     // ---------- Folder discovery ----------
     async function listFolder(folder) {
-      const found = new Set();
-      const base = folder.dir + "/";
+      const clientFiles = new Set();
+      const imageFiles = new Map(); // file name -> URL (relative)
+      const iconOverrides = new Map();
 
-      // 1) manifest.json (works on hosts without directory listings, e.g. GitHub Pages)
-      try {
-        const res = await fetch(base + "manifest.json", { cache: "no-store" });
-        if (res.ok) {
-          const data = await res.json();
-          const arr = Array.isArray(data) ? data : (Array.isArray(data.files) ? data.files : []);
-          arr.forEach(item => {
-            const name = typeof item === "string" ? item : (item && item.file);
-            if (isClientFile(name)) found.add(name);
-          });
+      const addFile = (name, fromDir) => {
+        if (isClientFile(name)) clientFiles.add(name);
+        else if (isImageFile(name)) {
+          const url = fromDir + "/" + encodePath(name);
+          if (!imageFiles.has(name)) imageFiles.set(name, url);
         }
-      } catch (e) {}
+      };
 
-      // 2) Directory listing (works with local dev servers)
-      try {
-        const res = await fetch(base, { cache: "no-store" });
-        if (res.ok) {
-          const text = await res.text();
-          const doc = new DOMParser().parseFromString(text, "text/html");
-          doc.querySelectorAll("a[href]").forEach(a => {
-            let href = (a.getAttribute("href") || "").split("?")[0].split("#")[0];
-            try { href = decodeURIComponent(href); } catch (e) {}
-            if (!href || href.endsWith("/")) return;
-            const name = href.replace(/^.*\//, "");
-            if (isClientFile(name)) found.add(name);
-          });
-        }
-      } catch (e) {}
+      // Scan the build folder and its image folder (e.g. Versions/ + Version Images/)
+      const dirs = [folder.dir, folder.imagesDir].filter(Boolean);
 
-      return [...found].sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }));
+      for (const dir of dirs) {
+        const base = dir + "/";
+
+        // 1) manifest.json (works on hosts without directory listings, e.g. GitHub Pages)
+        //    Accepts strings or objects: { "file": "TuffClient.html", "icon": "tuff.png" }
+        try {
+          const res = await fetch(base + "manifest.json", { cache: "no-store" });
+          if (res.ok) {
+            const data = await res.json();
+            const arr = Array.isArray(data) ? data : (Array.isArray(data.files) ? data.files : []);
+            arr.forEach(item => {
+              if (typeof item === "string") {
+                addFile(item, dir);
+              } else if (item && item.file) {
+                addFile(item.file, dir);
+                if (item.icon) iconOverrides.set(item.file, item.icon);
+              }
+            });
+          }
+        } catch (e) {}
+
+        // 2) Directory listing (works with local dev servers)
+        try {
+          const res = await fetch(base, { cache: "no-store" });
+          if (res.ok) {
+            const text = await res.text();
+            const doc = new DOMParser().parseFromString(text, "text/html");
+            doc.querySelectorAll("a[href]").forEach(a => {
+              let href = (a.getAttribute("href") || "").split("?")[0].split("#")[0];
+              try { href = decodeURIComponent(href); } catch (e) {}
+              if (!href || href.endsWith("/")) return;
+              const name = href.replace(/^.*\//, "");
+              addFile(name, dir);
+            });
+          }
+        } catch (e) {}
+      }
+
+      const clients = [...clientFiles].sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }));
+      return { clients, imageFiles, iconOverrides };
+    }
+
+    function extractVersion(file) {
+      const raw = file.replace(CLIENT_FILE_RE, "").trim();
+      const normalized = raw.replace(/(?<=\d)[-_](?=\d)/g, ".");
+      const m = normalized.match(VERSION_RE);
+      if (!m) return null;
+      return m[1].split(".").map(n => parseInt(n, 10));
+    }
+
+    // Era ranking: releases first, then beta, alpha, infdev, indev,
+    // classic, pre-classic, and finally rd builds.
+    const ERA_LABELS = ["Release", "Beta", "Alpha", "Infdev", "Indev", "Classic", "Pre-Classic", "Rd"];
+    const ERA_RANK = { release: 0, beta: 1, alpha: 2, infdev: 3, indev: 4, classic: 5, "pre-classic": 6, rd: 7 };
+
+    function detectEra(file) {
+      const s = file.toLowerCase();
+      if (/(^|[^a-z0-9])rd[-\s_]?\d/.test(s) || /(^|[^a-z])rd([^a-z]|$)/.test(s)) return ERA_RANK.rd;
+      if (/pre[-\s_]?classic/.test(s)) return ERA_RANK["pre-classic"];
+      if (/classic/.test(s)) return ERA_RANK.classic;
+      if (/infdev/.test(s) || /^inf[-\s_]\d/.test(s)) return ERA_RANK.infdev;
+      if (/indev/.test(s) || /^in[-\s_]\d/.test(s)) return ERA_RANK.indev;
+      if (/alpha/.test(s)) return ERA_RANK.alpha;
+      if (/beta/.test(s) || /(^|[^a-z])b\d+[._\s]/.test(s)) return ERA_RANK.beta;
+      return ERA_RANK.release;
+    }
+
+    function compareVersionArrays(a, b) {
+      const len = Math.max(a.length, b.length);
+      for (let i = 0; i < len; i++) {
+        const x = a[i] || 0, y = b[i] || 0;
+        if (x !== y) return x - y;
+      }
+      return 0;
+    }
+
+    function nameCompare(a, b) {
+      return a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" });
+    }
+
+    // Sort entries by the chosen mode. Oldest/newest use the parsed version number,
+    // entries without a version always go last.
+    function sortEntries(entries) {
+      const mode = state.sortMode || "oldest";
+      const copy = [...entries];
+
+      if (mode === "name") {
+        copy.sort(nameCompare);
+        return copy;
+      }
+
+      if (mode === "photo") {
+        copy.sort((a, b) => (b.icon ? 1 : 0) - (a.icon ? 1 : 0) || nameCompare(a, b));
+        return copy;
+      }
+
+      const dir = mode === "newest" ? -1 : 1;
+      copy.sort((a, b) => {
+        // Era sections always run Release -> Beta -> Alpha -> Infdev -> Indev -> Classic -> Pre-Classic -> Rd
+        const eraDiff = (a.era || 0) - (b.era || 0);
+        if (eraDiff !== 0) return eraDiff;
+        if (!a.version && !b.version) return nameCompare(a, b);
+        if (!a.version) return 1;
+        if (!b.version) return -1;
+        const c = compareVersionArrays(a.version, b.version);
+        return c !== 0 ? dir * c : nameCompare(a, b);
+      });
+      return copy;
+    }
+
+    function setSortMode(mode) {
+      state.sortMode = mode;
+      saveState();
+      renderAll();
+    }
+
+    function buildEntries(folder, clients, imageFiles, iconOverrides) {
+      return clients.map(file => {
+        const name = prettyName(file);
+        const version = extractVersion(file);
+        const era = detectEra(file);
+        const icon = resolveIcon(file, name, version, imageFiles, iconOverrides);
+        return {
+          key: folder.key + "/" + file,
+          folderKey: folder.key,
+          folderDir: folder.dir,
+          folderLabel: folder.label,
+          kind: folder.kind,
+          iconClass: folder.iconClass,
+          file,
+          name,
+          version,
+          era,
+          eraLabel: ERA_LABELS[era] || "Release",
+          icon
+        };
+      });
     }
 
     async function scanFolders() {
       if (scanning) return;
       scanning = true;
       try {
-        const results = await Promise.all(FOLDERS.map(f => listFolder(f).catch(() => [])));
+        const results = await Promise.all(FOLDERS.map(f => listFolder(f).catch(() => ({ clients: [], imageFiles: new Map(), iconOverrides: new Map() }))));
         FOLDERS.forEach((f, i) => {
-          discovered[f.key] = results[i].map(file => ({
-            key: f.key + "/" + file,
-            folderKey: f.key,
-            folderDir: f.dir,
-            folderLabel: f.label,
-            kind: f.kind,
-            iconClass: f.iconClass,
-            file,
-            name: prettyName(file)
-          }));
+          discovered[f.key] = buildEntries(f, results[i].clients, results[i].imageFiles, results[i].iconOverrides);
         });
 
         // Fix selection if it disappeared
@@ -730,7 +934,7 @@
       let any = false;
 
       FOLDERS.forEach(f => {
-        const entries = discovered[f.key];
+        const entries = sortEntries(discovered[f.key]);
         if (!entries.length) return;
         const group = document.createElement("optgroup");
         group.label = f.groupLabel;
@@ -763,6 +967,21 @@
       };
     }
 
+    function renderHeroIcon(entry) {
+      const heroIcon = document.getElementById("heroIcon");
+      heroIcon.innerHTML = "";
+      if (entry && entry.icon) {
+        const img = document.createElement("img");
+        img.src = entry.icon;
+        img.alt = "";
+        img.onerror = () => { heroIcon.hidden = true; heroIcon.innerHTML = ""; };
+        heroIcon.appendChild(img);
+        heroIcon.hidden = false;
+      } else {
+        heroIcon.hidden = true;
+      }
+    }
+
     function renderPlayPage() {
       const entry = getSelectedEntry();
       const heroTitle = document.getElementById("heroTitle");
@@ -774,6 +993,8 @@
       const detailFile = document.getElementById("detailFile");
       const detailStatus = document.getElementById("detailStatus");
       const playNote = document.getElementById("playNote");
+
+      renderHeroIcon(entry);
 
       if (!entry) {
         heroTitle.textContent = "No Client Selected";
@@ -806,14 +1027,14 @@
 
     function renderFolderTable(folderKey, tbodyId) {
       const tbody = document.getElementById(tbodyId);
-      const entries = discovered[folderKey] || [];
+      const entries = sortEntries(discovered[folderKey] || []);
       const meta = folderMeta(folderKey);
       tbody.innerHTML = "";
 
       if (!entries.length) {
         const tr = document.createElement("tr");
         tr.className = "empty-row";
-        tr.innerHTML = '<td colspan="4">No files found in <strong>' + escapeHtml(meta.dir) + '/</strong>. Drop Eaglercraft <code>.html</code> builds into that folder and press <strong>Refresh</strong>.</td>';
+        tr.innerHTML = '<td colspan="4">No files found in <strong>' + escapeHtml(meta.dir) + '/</strong>. Drop Eaglercraft <code>.html</code> builds (and optional same-name images) into that folder and press <strong>Refresh</strong>.</td>';
         tbody.appendChild(tr);
         return;
       }
@@ -823,12 +1044,16 @@
         if (entry.key === state.selectedKey) tr.classList.add("selected");
 
         const nameTd = document.createElement("td");
+        const fallback = escapeHtml(entry.folderLabel).slice(0, 3);
         nameTd.innerHTML = `
           <div class="inst-name">
-            <div class="inst-icon ${entry.iconClass}">${escapeHtml(entry.folderLabel).slice(0, 3)}</div>
+            <div class="inst-icon ${entry.iconClass}">
+              <span>${fallback}</span>
+              ${entry.icon ? `<img src="${escapeHtml(entry.icon)}" alt="" loading="lazy" onerror="this.remove()">` : ""}
+            </div>
             <div style="min-width:0;">
               <div style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(entry.name)}</div>
-              <span class="inst-sub">${escapeHtml(entry.kind)}</span>
+              <span class="inst-sub">${escapeHtml(entry.kind)}${entry.era ? " &middot; " + escapeHtml(entry.eraLabel) : ""}</span>
             </div>
           </div>
         `;
@@ -875,9 +1100,10 @@
 
     function renderPrefs() {
       const remember = document.getElementById("rememberLastInstall");
-      const newTab = document.getElementById("openInNewTab");
       if (remember) remember.checked = !!state.rememberLastInstall;
-      if (newTab) newTab.checked = !!state.openInNewTab;
+      document.querySelectorAll(".sort-select").forEach(sel => {
+        sel.value = state.sortMode || "oldest";
+      });
     }
 
     function renderAll() {
@@ -931,15 +1157,14 @@
         localStorage.setItem("username", state.username || "Player");
       } catch (e) {}
 
+      // Open the client in a new tab. Keep this inside the click handler so
+      // the browser doesn't treat it as a popup.
+      window.open(url, "_blank", "noopener");
+
       setTimeout(() => {
-        if (state.openInNewTab) {
-          window.open(url, "_blank", "noopener");
-          btn.disabled = false;
-          btn.textContent = "PLAY";
-        } else {
-          window.location.href = url;
-        }
-      }, 250);
+        btn.disabled = false;
+        btn.textContent = "PLAY";
+      }, 800);
     }
 
     function saveProfile() {
@@ -958,7 +1183,6 @@
 
     function savePrefs() {
       state.rememberLastInstall = document.getElementById("rememberLastInstall").checked;
-      state.openInNewTab = document.getElementById("openInNewTab").checked;
       saveState();
     }
 
