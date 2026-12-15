@@ -844,16 +844,17 @@
         return copy;
       }
 
-      const dir = mode === "newest" ? -1 : 1;
+      // Newest first: Release -> Beta -> Alpha -> Infdev -> Indev -> Classic -> Pre-Classic -> Rd
+      // Oldest first: the whole order flips, so Beta/Alpha/... come before the releases.
+      const newest = mode === "newest";
       copy.sort((a, b) => {
-        // Era sections always run Release -> Beta -> Alpha -> Infdev -> Indev -> Classic -> Pre-Classic -> Rd
         const eraDiff = (a.era || 0) - (b.era || 0);
-        if (eraDiff !== 0) return eraDiff;
+        if (eraDiff !== 0) return newest ? eraDiff : -eraDiff;
         if (!a.version && !b.version) return nameCompare(a, b);
         if (!a.version) return 1;
         if (!b.version) return -1;
         const c = compareVersionArrays(a.version, b.version);
-        return c !== 0 ? dir * c : nameCompare(a, b);
+        return c !== 0 ? (newest ? -c : c) : nameCompare(a, b);
       });
       return copy;
     }
