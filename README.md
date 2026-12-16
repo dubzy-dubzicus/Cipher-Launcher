@@ -42,7 +42,12 @@ npx serve .
 
 Then open http://localhost:8080/.
 
-Directory listings are used to discover files. If your host doesn't allow them (e.g. GitHub Pages), add a `manifest.json` inside each folder:
+Files are discovered automatically:
+
+- **Local / dev server** - from the folder's directory listing.
+- **GitHub Pages** - no directory listing is available, so the launcher uses the GitHub REST API for the repository it's hosted from (public repos). New files show up as soon as they're pushed.
+
+A `manifest.json` inside a folder also works as an override on any host:
 
 ```json
 ["EaglercraftX_1.8.html", "EaglercraftX_1.8.png"]

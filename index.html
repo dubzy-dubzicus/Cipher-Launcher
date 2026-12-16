@@ -732,6 +732,33 @@
     }
 
     // ---------- Folder discovery ----------
+    // On GitHub Pages there is no directory listing, so fall back to the
+    // GitHub REST API (works for public repos, CORS enabled).
+    function githubRepoInfo() {
+      const host = location.hostname;
+      if (!/\.github\.io$/i.test(host)) return null;
+      const owner = host.split(".")[0];
+      const seg = location.pathname.split("/").filter(Boolean)[0];
+      if (!owner || !seg) return null;
+      return { owner, repo: seg };
+    }
+
+    const GH_REPO = githubRepoInfo();
+
+    async function listViaGitHubApi(dir) {
+      if (!GH_REPO) return [];
+      const url = "https://api.github.com/repos/" + encodeURIComponent(GH_REPO.owner) + "/" +
+        encodeURIComponent(GH_REPO.repo) + "/contents/" + encodeURIComponent(dir);
+      try {
+        const res = await fetch(url, { headers: { Accept: "application/vnd.github+json" }, cache: "no-store" });
+        if (!res.ok) return [];
+        const data = await res.json();
+        return Array.isArray(data) ? data.filter(d => d.type === "file").map(d => d.name) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
     async function listFolder(folder) {
       const clientFiles = new Set();
       const imageFiles = new Map(); // file name -> URL (relative)
@@ -770,9 +797,11 @@
         } catch (e) {}
 
         // 2) Directory listing (works with local dev servers)
+        let listed = false;
         try {
           const res = await fetch(base, { cache: "no-store" });
           if (res.ok) {
+            listed = true;
             const text = await res.text();
             const doc = new DOMParser().parseFromString(text, "text/html");
             doc.querySelectorAll("a[href]").forEach(a => {
@@ -784,6 +813,12 @@
             });
           }
         } catch (e) {}
+
+        // 3) GitHub API fallback (GitHub Pages has no directory listings)
+        if (!listed) {
+          const names = await listViaGitHubApi(dir);
+          names.forEach(name => addFile(name, dir));
+        }
       }
 
       const clients = [...clientFiles].sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }));
