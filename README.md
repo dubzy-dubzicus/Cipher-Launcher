@@ -35,17 +35,25 @@ Image matching, in order:
 Any static file server works, for example:
 
 ```bash
+node server.mjs
+# or any static server with directory listings, e.g.
 python3 -m http.server 8080
-# or
-npx serve .
 ```
 
 Then open http://localhost:8080/.
+
+`server.mjs` is a tiny zero-dependency Node server included in this repo. It serves the launcher plus the client/image folders with directory listings.
+
+### Deploying to Render
+
+- **Static Site** - works, but there are no directory listings, so file discovery uses the GitHub API fallback (`GITHUB_FALLBACK_REPO` in `index.html`).
+- **Web Service** (recommended if you want the folders to work natively) - connect the repo, runtime **Node**, start command `node server.mjs`. Render sets `PORT` automatically. Free instances spin down when idle, so the first load can be slow.
 
 Files are discovered automatically:
 
 - **Local / dev server** - from the folder's directory listing.
 - **GitHub Pages** - no directory listing is available, so the launcher uses the GitHub REST API for the repository it's hosted from (public repos). New files show up as soon as they're pushed.
+- **Other static hosts (Render, Netlify, ...)** - no directory listing either, so the same GitHub API fallback is used with the repo in `GITHUB_FALLBACK_REPO` (top of the script in `index.html`). Set it to your repo if you fork this.
 
 A `manifest.json` inside a folder also works as an override on any host:
 

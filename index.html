@@ -732,15 +732,21 @@
     }
 
     // ---------- Folder discovery ----------
-    // On GitHub Pages there is no directory listing, so fall back to the
-    // GitHub REST API (works for public repos, CORS enabled).
+    // Static hosts (GitHub Pages, Render, Netlify, ...) don't serve directory
+    // listings, so fall back to the GitHub REST API (public repos, CORS enabled).
+    // Set this to your repo when hosting somewhere other than GitHub Pages.
+    const GITHUB_FALLBACK_REPO = "dubzy-dubzicus/Cipher-Launcher";
+
     function githubRepoInfo() {
       const host = location.hostname;
-      if (!/\.github\.io$/i.test(host)) return null;
-      const owner = host.split(".")[0];
-      const seg = location.pathname.split("/").filter(Boolean)[0];
-      if (!owner || !seg) return null;
-      return { owner, repo: seg };
+      if (/\.github\.io$/i.test(host)) {
+        const owner = host.split(".")[0];
+        const seg = location.pathname.split("/").filter(Boolean)[0];
+        if (owner && seg) return { owner, repo: seg };
+      }
+      const parts = GITHUB_FALLBACK_REPO.split("/").filter(Boolean);
+      if (parts.length === 2) return { owner: parts[0], repo: parts[1] };
+      return null;
     }
 
     const GH_REPO = githubRepoInfo();
